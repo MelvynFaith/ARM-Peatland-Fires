@@ -188,9 +188,9 @@ Rules are always selected on 2012-2019 only. The holdout years are used once, to
 | Environment, FIRMS key in `.env` | Done |
 | Hotspots (FIRMS) | Downloaded: 3,114,710 detections, 20 January 2012 to 27 October 2026 |
 | Peat map, ONI, boundaries, cell regions | Downloaded and built (cells in Indonesian Sumatra and Kalimantan assigned) |
-| Rainfall (CHIRPS) | **Blocked.** On 7 November 2026 `data.chc.ucsb.edu` first answered `429 Too Many Requests` (fixed in the code, see DATA.md) and then refused all connections, also from outside our network. The NOAA mirror misses whole years (including 2015), so it cannot replace it. The download resumes from its cache once the server is back |
-| Code: preprocessing, mining, evaluation | Done and tested on synthetic data (7.1) |
-| Results on the real data | Waiting for CHIRPS. Sections 7.2 onwards are filled by rerunning `items.py`, `mine.py` and `evaluate_rules.py`. All tables come out in `results/summary.md` |
+| Rainfall (CHIRPS) | Done. The CHC server was down on 7 November 2026 (first `429`, then refused connections). It answered again by 2 December. The 2026 file was re-read and now runs to 31 October 2026, so no preliminary CHIRPS and no filled rain are needed |
+| Code: preprocessing, mining, evaluation, demo | Done and tested on synthetic data (7.1) |
+| Results on the real data | Done. 7.2 to 7.6 below are from `results/summary.md` |
 
 CHIRPS v3.0 was considered as a fallback. It is on the same server, so it was blocked too. It also builds daily rain differently from v2.0, so the dry-spell items would change. CHC states that CHIRPS v2.0 is produced until December 2026, so this project stays on v2.0.
 
@@ -212,7 +212,33 @@ On synthetic data the rule found is longer than the planted one, because random 
 
 ### 7.2 to 7.6 Real-data results
 
-To be filled after the full run: data overview (7.2), algorithm comparison (7.3), rule set `fire` (7.4), stability over time and El Niño (7.5), rule card versus baselines and the decision tree (7.6), and rule set `quiet` for new ignitions.
+All numbers come from `results/` (rerun `items.py`, `mine.py`, `evaluate_rules.py`, `demo_card.py`). `results/summary.md` has every table, including both rule cards in full. The Indonesian Report 1 (`docs/Laporan Data Mining Week 10 - 13 (Kelompok 2 - ARM).docx`) discusses them in more detail.
+
+**7.2 Data overview.** 286,622 transactions, 413 peat cells, 13 provinces, 694 weeks (19 April 2012 to 15 October 2026), 25 items, 7.9 items per transaction. Fire next week: 20.98% overall, 26.53% in 2012-2019 and 13.35% in 2020-2026. 57% of transactions are quiet (no hotspot for 30 days), and 7.1% of those see fire next week. The base rate nearly halves in the holdout, so lift is always taken against the base rate of the same period.
+
+**7.3 Algorithm comparison.** Apriori, FP-Growth and ECLAT return identical itemsets and supports at minimum support 5%, 2%, 1% and 0.5% (1,424 to 12,335 itemsets, maximum support difference 0). ECLAT is clearly the fastest and uses the least memory (0.02 to 0.22 s). FP-Growth is faster than Apriori from 2% down (for example 0.66 s against 1.43 s at 1%) but uses more memory. Times depend on the machine and the implementation (ECLAT is our own code), so they are not a general ranking.
+
+**7.4 Rule set `fire`** (mined on 166,026 transactions of 2012-2019, consequent `API_MINGGU_DEPAN`, support at least 1%). 2,055 class rules, 1,535 with lift at least 1.5, 340 after the improvement filter. 335 pass on the holdout and 313 (92%) are stable. Median lift is 2.78 in 2012-2019 and 4.95 in 2020-2026. Lift rises mostly because the base rate fell, not because confidence rose. 336 of 340 rules have a bootstrap lower bound above 1. The card rules mostly say that a burning cell with a dry week or month burns again. They have lift 3.5 to 3.65 on 2012-2019 and about 6 to 7.5 on 2020-2026.
+
+**7.5 Rule set `quiet`** (80,993 quiet transactions, base rate 8.5%, support at least 0.5%). 403 class rules, 127 with lift at least 1.5, 35 after the improvement filter, 33 pass on the holdout and 32 (91%) are stable. The strongest conditions are a dry week (rain 7 days below 5 mm) together with fire in a neighbouring cell and a burn in the same calendar month of an earlier year (Q001: 17% fire next week, 3.1 times the quiet-cell average). Quiet lift is 2 to 4, so the ignition rules are useful for prioritising patrols, not for sure alerts.
+
+**7.6 Stability and El Niño.** `lift_per_year_*.csv` and `lift_per_year_card.png` give lift per year. 2020-2022 (La Niña, few fires) is the hardest period. Rules that need `RIWAYAT_API_TINGGI` or `EL_NINO` are measured on very few holdout rows (F001 covers 31 transactions in two weeks). For the card rules the El Niño and non-El Niño lifts are given in the rule cards (for example F009: 3.31 and 4.77).
+
+**7.7 Rule card against baselines (2020-2026).**
+
+| Rule set | Method | Flagged share | Precision | Recall | Lift |
+|---|---|---|---|---|---|
+| fire | ARM card, 10 rules | 0.021 | 0.931 | 0.147 | 6.98 |
+| fire | Baseline `TERBAKAR_7HARI` only | 0.131 | 0.470 | 0.460 | 3.52 |
+| fire | Decision tree, depth 4 | 0.141 | 0.467 | 0.492 | 3.50 |
+| quiet | ARM card, 10 rules | 0.168 | 0.110 | 0.328 | 1.95 |
+| quiet | Baseline `TETANGGA_TERBAKAR_7HARI` only | 0.334 | 0.087 | 0.519 | 1.56 |
+| quiet | Decision tree, depth 4 | 0.141 | 0.112 | 0.280 | 1.98 |
+| quiet | Random, same share as card | 0.168 | 0.056 | 0.168 | 1.00 |
+
+The fire card is far more precise than the one-item baseline but finds only 15% of fires, so it marks top priority cells and does not replace the hotspot map. The quiet card is about as good as a decision tree on the same items and better than the one-item baselines.
+
+**7.8 Demo on the newest week** (`src/demo_card.py`, week of 27 October 2026, no label yet). The fire card flags 54 of 413 cells (33 in Kalimantan Tengah, 6 each in Kalimantan Barat and Kalimantan Timur, 4 in Sumatera Selatan, 2 each in Kalimantan Selatan and Lampung, 1 in Bangka-Belitung). The quiet card flags 40 of 149 quiet cells (Riau 14, Kalimantan Barat 9, Kalimantan Timur 5, Sumatera Selatan 5, Jambi 4, Sumatera Barat 2, Kalimantan Tengah 1). The list with matching rule IDs is in `results/demo_latest_week.csv`. This is a demonstration, not an evaluation, and the hotspots at the end of the data are near-real-time.
 
 ## 8. Limitations
 
@@ -226,9 +252,9 @@ To be filled after the full run: data overview (7.2), algorithm comparison (7.3)
 
 | Week | Work |
 |---|---|
-| 11 (rest) | When CHIRPS is reachable: `download_chirps.py`, `build_dataset.py`, then `items.py`, `mine.py`, `evaluate_rules.py`. Check the row count against 286,622 and fill sections 7.2 to 7.6 from `results/summary.md` |
-| 12 | Discuss the rule card. Check the bins on 2020-2022. Optionally apply the card to the latest week (`data/forecast_features.parquet`) as a demo |
-| 13 | Report 1 |
+| 11 | Done: pipeline run on the real data (286,622 transactions), results in `results/` |
+| 12 | Done: rule card discussed, sub-periods 2020-2022 and 2023-2026 reported, demo on the latest week (`src/demo_card.py`) |
+| 13 | Report 1: the Indonesian docx in `docs/` |
 | 14 | Extra experiments if requested: extinction rules, CBA-style classifier, ERA5 humidity |
 | 15 | IMRAD article in Indonesian |
 | 16 | Presentation |

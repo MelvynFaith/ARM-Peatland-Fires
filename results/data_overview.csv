@@ -1,0 +1,16 @@
+measure,value
+transactions,286622
+cells,413
+provinces,13
+weeks,694
+first week,2012-04-19
+last week,2026-10-15
+items (incl. consequent),25
+mean items per transaction,7.9
+"fire next week, all",0.2098
+"fire next week, 2012-2019",0.2653
+"fire next week, 2020-2026",0.1335
+quiet 30 days share,0.5719
+fire next week | quiet 30 days,0.0706
+transactions 2012-2019,166026
+transactions 2020-2026,120596

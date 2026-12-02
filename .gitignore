@@ -7,3 +7,8 @@ __pycache__/
 
 # week 11
 logs/
+
+# local clutter
+.dist/
+arm_smoke_*/
+*.rar

@@ -1,0 +1,46 @@
+|--- TETANGGA_TERBAKAR_7HARI <= 0.50
+|   |--- PERNAH_TERBAKAR_BULAN_INI <= 0.50
+|   |   |--- ENSO_NETRAL <= 0.50
+|   |   |   |--- MUSIM_PERALIHAN <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- MUSIM_PERALIHAN >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- ENSO_NETRAL >  0.50
+|   |   |   |--- RIWAYAT_API_TINGGI <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- RIWAYAT_API_TINGGI >  0.50
+|   |   |   |   |--- class: 0
+|   |--- PERNAH_TERBAKAR_BULAN_INI >  0.50
+|   |   |--- MUSIM_KEMARAU <= 0.50
+|   |   |   |--- RIWAYAT_API_TINGGI <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- RIWAYAT_API_TINGGI >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- MUSIM_KEMARAU >  0.50
+|   |   |   |--- RIWAYAT_API_TINGGI <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- RIWAYAT_API_TINGGI >  0.50
+|   |   |   |   |--- class: 0
+|--- TETANGGA_TERBAKAR_7HARI >  0.50
+|   |--- MUSIM_KEMARAU <= 0.50
+|   |   |--- RIWAYAT_API_TINGGI <= 0.50
+|   |   |   |--- GAMBUT_TINGGI <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- GAMBUT_TINGGI >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- RIWAYAT_API_TINGGI >  0.50
+|   |   |   |--- PULAU_KALIMANTAN <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- PULAU_KALIMANTAN >  0.50
+|   |   |   |   |--- class: 0
+|   |--- MUSIM_KEMARAU >  0.50
+|   |   |--- HUJAN7_SANGAT_RENDAH <= 0.50
+|   |   |   |--- PERNAH_TERBAKAR_BULAN_INI <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- PERNAH_TERBAKAR_BULAN_INI >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- HUJAN7_SANGAT_RENDAH >  0.50
+|   |   |   |--- KERING_7_13HARI <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- KERING_7_13HARI >  0.50
+|   |   |   |   |--- class: 0

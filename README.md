@@ -20,6 +20,9 @@ Rules are mined on 2012 to 2019 and tested on 2023 to 2026. They must beat a sim
 | [docs/STATUS.md](docs/STATUS.md) | Course requirements, decisions made, next steps, open questions. Start here. |
 | [docs/RESEARCH.md](docs/RESEARCH.md) | Literature, novelty, BOD and the research design for mining and evaluation |
 | [docs/DATA.md](docs/DATA.md) | Sources, pipeline, cleaning rules, column meanings, known issues |
+| [docs/REPORT.md](docs/REPORT.md) | Progress report in English, with the real-data results (section 7) |
+| `docs/Laporan Data Mining Week 10 - 13 (Kelompok 2 - ARM).docx` | Report 1 in Indonesian (week 13) |
+| `results/` | All result tables and charts (committed). `results/summary.md` has every table |
 | `CLAUDE.md` | Git authorship rules for AI-assisted commits |
 
 ## Layout
@@ -65,9 +68,9 @@ python build_dataset.py
 | Week | Work | Status |
 |---|---|---|
 | 10 | Dataset, data characteristics, BOD, algorithms | Done |
-| 11 to 12 | Code: preprocessing, mining, evaluation | Next |
-| 13 | Report 1 | |
-| 14 | Extra experiments (if requested) | |
+| 11 to 12 | Code: preprocessing, mining, evaluation, demo on the latest week | Done, results in `results/` |
+| 13 | Report 1 (Indonesian docx in `docs/`) | Done |
+| 14 | Extra experiments (if requested): extinction rules, CBA-style classifier | Not started |
 | 15 | IMRAD article (Indonesian) | |
 | 16 | Presentation | |
 
@@ -98,7 +101,10 @@ cd src
 ..\.venv\Scripts\python items.py
 ..\.venv\Scripts\python mine.py
 ..\.venv\Scripts\python evaluate_rules.py
+..\.venv\Scripts\python demo_card.py
 ```
+
+`demo_card.py` applies the two rule cards to the newest week and writes `results/demo_latest_week.csv`.
 
 The downloads resume from their caches when rerun. The week 11 fixes to the pipeline (CHIRPS URL and rate limit, Windows encoding, `.env`) are listed at the end of [docs/DATA.md](docs/DATA.md).
 

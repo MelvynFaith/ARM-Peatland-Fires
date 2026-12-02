@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 7 November 2026.
+Last updated: 2 December 2026.
 
 ## Course requirements
 
@@ -9,11 +9,11 @@ Data Mining course project, topic association rule mining (ARM). Weekly plan fro
 | Week | Requirement | Status |
 |---|---|---|
 | 10 | Find a dataset. Show the data, its characteristics, the BOD (Business Objective Determination) and the algorithms (more than one suggested) | Done, see [RESEARCH.md](RESEARCH.md) and [DATA.md](DATA.md) |
-| 11 to 12 | Code: preprocessing, mining, evaluation | Next |
-| 13 | Report 1 | |
-| 14 | Extra experiments, if requested | |
-| 15 | Article in Indonesian, IMRAD structure | |
-| 16 | Presentation | |
+| 11 to 12 | Code: preprocessing, mining, evaluation | Done. Run on the real data, results in `results/` |
+| 13 | Report 1 | Done: Indonesian docx in `docs/`, English progress report in [REPORT.md](REPORT.md) |
+| 14 | Extra experiments, if requested | Not started (extinction rules, CBA-style classifier) |
+| 15 | Article in Indonesian, IMRAD structure | Not started |
+| 16 | Presentation | Not started |
 
 ## Decisions made
 
@@ -49,7 +49,7 @@ Data Mining course project, topic association rule mining (ARM). Weekly plan fro
 
 - Do the success thresholds in RESEARCH.md section 4 (holdout lift at least 1.5, support at least 0.5%) match the lecturer's expectations?
 - Does the course allow reusing the competition project's data pipeline, and how should AI assistance be disclosed? The report should state both.
-- Who are the team members for this course project?
+- Team (from the Report 1 cover): Elizabeth Yulita Abadi, Jap Robertus Kurniawan Setiabudi, Efraim Melvyn Rafelino Lahai (Kelompok 2).
 
 ## Week 11 progress (7 November 2026)
 
@@ -61,3 +61,11 @@ Full write-up: [REPORT.md](REPORT.md).
 - **Data:** FIRMS, Peat-ML, ONI and boundaries downloaded. CHIRPS is blocked by a server outage on `data.chc.ucsb.edu`. Pipeline fixes are listed in DATA.md, "Week 11 changes to the pipeline".
 - **Verified:** smoke test passes, the three algorithms give identical itemsets, Apriori runs with `low_memory=True` (the default needed too much RAM).
 - **Next:** run the pipeline when CHIRPS is back and fill REPORT.md sections 7.2 to 7.6 from `results/summary.md`.
+
+## Week 12 to 13 progress (2 December 2026)
+
+- **Data:** CHIRPS was re-read from the CHC server once it was back. The 2026 file now ends on 31 October 2026, so the last weeks have real rain. The dataset was rebuilt: still 286,622 transactions, 413 cells, 20.98% positive.
+- **Results:** `results/` is complete and committed. Headline numbers: fire rule set 340 rules, 313 (92%) stable; quiet rule set 35 rules, 32 (91%) stable; the fire card has 93.1% precision and 14.7% recall against 47.0% and 46.0% for the single item `TERBAKAR_7HARI`. Full tables in `results/summary.md`, discussion in REPORT.md section 7.
+- **Demo:** `src/demo_card.py` applies the cards to the week of 27 October 2026 (`results/demo_latest_week.csv`): 54 fire cells and 40 quiet cells flagged.
+- **Report 1:** `docs/Laporan Data Mining Week 10 - 13 (Kelompok 2 - ARM).docx`. Its numbers were produced before the rain fix. Differences after the rebuild: fire card precision 92.8% became 93.1% and recall 13.6% became 14.7% (flagged share 2.0% to 2.1%); median holdout lift 5.00 became 4.95; Q001 17.4% became 17.3%; demo fire cells 35 became 54.
+- **Next (week 14):** extinction rules (consequent: fire stops), CBA-style classifier from the card, optional ERA5 humidity.

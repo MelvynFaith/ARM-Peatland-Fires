@@ -1,0 +1,22 @@
+{
+  "fire": {
+    "transactions": 166026,
+    "items": 25,
+    "min_support": 0.01,
+    "base_rate": 0.26527170443183595,
+    "rules_to_target": 2055,
+    "rules_lift_ge_1_5": 1535,
+    "rules_kept_after_improvement": 340,
+    "same_rules_all_algorithms": true
+  },
+  "quiet": {
+    "transactions": 80993,
+    "items": 21,
+    "min_support": 0.005,
+    "base_rate": 0.08540244218636178,
+    "rules_to_target": 403,
+    "rules_lift_ge_1_5": 127,
+    "rules_kept_after_improvement": 35,
+    "same_rules_all_algorithms": true
+  }
+}

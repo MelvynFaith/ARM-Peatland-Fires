@@ -1,0 +1,46 @@
+|--- HOTSPOT_7HARI_TINGGI <= 0.50
+|   |--- SENYAP_30HARI <= 0.50
+|   |   |--- TETANGGA_TERBAKAR_7HARI <= 0.50
+|   |   |   |--- MUSIM_KEMARAU <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- MUSIM_KEMARAU >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- TETANGGA_TERBAKAR_7HARI >  0.50
+|   |   |   |--- MUSIM_KEMARAU <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- MUSIM_KEMARAU >  0.50
+|   |   |   |   |--- class: 0
+|   |--- SENYAP_30HARI >  0.50
+|   |   |--- TETANGGA_TERBAKAR_7HARI <= 0.50
+|   |   |   |--- PERNAH_TERBAKAR_BULAN_INI <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- PERNAH_TERBAKAR_BULAN_INI >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- TETANGGA_TERBAKAR_7HARI >  0.50
+|   |   |   |--- MUSIM_KEMARAU <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- MUSIM_KEMARAU >  0.50
+|   |   |   |   |--- class: 0
+|--- HOTSPOT_7HARI_TINGGI >  0.50
+|   |--- HUJAN30_NORMAL <= 0.50
+|   |   |--- HUJAN30_RENDAH <= 0.50
+|   |   |   |--- RIWAYAT_API_TINGGI <= 0.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- RIWAYAT_API_TINGGI >  0.50
+|   |   |   |   |--- class: 1
+|   |   |--- HUJAN30_RENDAH >  0.50
+|   |   |   |--- HUJAN7_SANGAT_RENDAH <= 0.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- HUJAN7_SANGAT_RENDAH >  0.50
+|   |   |   |   |--- class: 1
+|   |--- HUJAN30_NORMAL >  0.50
+|   |   |--- MUSIM_KEMARAU <= 0.50
+|   |   |   |--- RIWAYAT_API_TINGGI <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- RIWAYAT_API_TINGGI >  0.50
+|   |   |   |   |--- class: 1
+|   |   |--- MUSIM_KEMARAU >  0.50
+|   |   |   |--- PERNAH_TERBAKAR_BULAN_INI <= 0.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- PERNAH_TERBAKAR_BULAN_INI >  0.50
+|   |   |   |   |--- class: 1

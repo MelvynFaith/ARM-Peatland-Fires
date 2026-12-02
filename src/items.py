@@ -91,8 +91,11 @@ def bin_edges(df):
         "rain7_very_low_mm": 5.0,             # almost no rain in the last week
         "rain90_low_mm": float(tr.rain_90d.quantile(0.25)),        # driest quarter of 90-day totals
         "dry_days_week": 7, "dry_days_long": 14,
-        "hot7_high": float(tr.loc[tr.hot_7d > 0, "hot_7d"].median()),  # busier half of burning cells
-        "fire_share_high": float(tr.fire_day_share_3y.quantile(0.75)),  # most fire-prone quarter
+        # busier half of burning cells; at least 2 hotspots, otherwise the item would equal TERBAKAR_7HARI
+        "hot7_high": max(float(tr.loc[tr.hot_7d > 0, "hot_7d"].median()), 2.0),
+        # most fire-prone quarter; never 0, otherwise the item would be true for every transaction
+        "fire_share_high": max(float(tr.fire_day_share_3y.quantile(0.75)),
+                               float(tr.loc[tr.fire_day_share_3y > 0, "fire_day_share_3y"].min())),
         "peat_high": float(cells.peat.median()),                    # peatier half of the cells
         "oni_el_nino": 0.5, "oni_la_nina": -0.5,                    # NOAA definition
         "dry_season_months": [6, 7, 8, 9, 10], "wet_season_months": [11, 12, 1, 2, 3],

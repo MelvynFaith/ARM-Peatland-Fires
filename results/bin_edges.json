@@ -1,0 +1,27 @@
+{
+  "rain30_very_low_mm": 50.0,
+  "rain30_low_mm": 120.0,
+  "rain7_very_low_mm": 5.0,
+  "rain90_low_mm": 515.3800659179688,
+  "dry_days_week": 7,
+  "dry_days_long": 14,
+  "hot7_high": 3.0,
+  "fire_share_high": 0.14285714285714285,
+  "peat_high": 0.3714182671370245,
+  "oni_el_nino": 0.5,
+  "oni_la_nina": -0.5,
+  "dry_season_months": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "wet_season_months": [
+    11,
+    12,
+    1,
+    2,
+    3
+  ]
+}

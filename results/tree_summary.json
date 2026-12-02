@@ -1,0 +1,56 @@
+{
+  "fire": {
+    "n_leaves": 16,
+    "n_fire_leaves": 9,
+    "items_used": [
+      "HOTSPOT_7HARI_TINGGI",
+      "HUJAN30_NORMAL",
+      "HUJAN30_RENDAH",
+      "HUJAN7_SANGAT_RENDAH",
+      "MUSIM_KEMARAU",
+      "PERNAH_TERBAKAR_BULAN_INI",
+      "RIWAYAT_API_TINGGI",
+      "SENYAP_30HARI",
+      "TETANGGA_TERBAKAR_7HARI"
+    ],
+    "card_items": [
+      "EL_NINO",
+      "GAMBUT_TINGGI",
+      "HOTSPOT_7HARI_TINGGI",
+      "HUJAN30_SANGAT_RENDAH",
+      "HUJAN7_SANGAT_RENDAH",
+      "HUJAN90_RENDAH",
+      "KERING_7_13HARI",
+      "MUSIM_KEMARAU",
+      "PULAU_KALIMANTAN",
+      "RIWAYAT_API_TINGGI"
+    ]
+  },
+  "quiet": {
+    "n_leaves": 16,
+    "n_fire_leaves": 5,
+    "items_used": [
+      "ENSO_NETRAL",
+      "GAMBUT_TINGGI",
+      "HUJAN7_SANGAT_RENDAH",
+      "KERING_7_13HARI",
+      "MUSIM_KEMARAU",
+      "MUSIM_PERALIHAN",
+      "PERNAH_TERBAKAR_BULAN_INI",
+      "PULAU_KALIMANTAN",
+      "RIWAYAT_API_TINGGI",
+      "TETANGGA_TERBAKAR_7HARI"
+    ],
+    "card_items": [
+      "EL_NINO",
+      "HUJAN30_RENDAH",
+      "HUJAN7_SANGAT_RENDAH",
+      "MUSIM_KEMARAU",
+      "PERNAH_TERBAKAR_BULAN_INI",
+      "PULAU_KALIMANTAN",
+      "PULAU_SUMATRA",
+      "RIWAYAT_API_TINGGI",
+      "TETANGGA_TERBAKAR_7HARI"
+    ]
+  }
+}

@@ -46,7 +46,7 @@ Run from `src/` in this order. Times are from the earlier project.
 
   Outages affect, among others, late July to mid August 2022, July 2023, and many weeks in 2024 to 2026. Only about 30 weeks of 2024 and 23 weeks of 2026 remain.
 - **El Niño index lag.** ONI is taken from the season centred 2 months before `t`, so no future value is used.
-- **Rain at the very end.** The last days without published preliminary CHIRPS are filled with each cell's mean of the 7 days before. In the last run this was 26 to 27 October 2026.
+- **Rain at the very end.** Days after the last final CHIRPS day come from preliminary CHIRPS. Days not yet published are filled with each cell's mean of the 7 days before. In the run of 2 December 2026 final CHIRPS reached 31 October 2026, so nothing was filled. Check `data/chirps_025.nc` reaches `END` before trusting the last weeks: if `chirps_prelim_025.nc` is missing and the final file stops early, the rain of those weeks is a constant.
 
 ## Columns of `data/samples.parquet`
 
@@ -92,5 +92,7 @@ The pipeline was run for the first time in this repo in week 11 (7 November 2026
 - **Windows encoding.** `regions.py` reads the Natural Earth GeoJSON as UTF-8. Windows otherwise uses cp1252 and fails.
 - **SP versus NRT.** On 7 November 2026 the FIRMS SP archive reached 31 July 2026, which is already `SP_END`. So all hotspots up to July 2026 are archived data, and only 1 August to 27 October 2026 is NRT. The team kept the NRT weeks, so the 2026 El Niño fire season stays in the data. `evaluate_rules.py` also reports holdout lift on `quality = final` rows only, as a check.
 - **`pandas<3`.** The pipeline was written for pandas 2. `requirements.txt` now pins it.
+
+Update, 2 December 2026: the CHC server answered again and `download_chirps.py` completed (final CHIRPS to 31 October 2026).
 
 Note on CHIRPS availability: on 7 November 2026 `data.chc.ucsb.edu` refused all connections for a while. The NOAA ERDDAP mirror (`coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalDailyP05`) was checked as a backup, but it only holds some years (for example 2012, 2016, 2020, 2024 and 2025, and not 2015), so it cannot replace the CHC server.
