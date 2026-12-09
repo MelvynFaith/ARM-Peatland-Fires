@@ -1,0 +1,12 @@
+step,count
+"detections downloaded in the study box (95-119E, 6S-6N)",3114709
+"  of which standard processing (SP, to 31 Jul 2026)",2733421
+  of which near-real-time (NRT),381288
+"SP detections of FIRMS type 1 (active volcano), removed",2280
+"SP detections of FIRMS type 2 (other static land source), removed",62628
+"SP detections of FIRMS type 3 (offshore source), removed",62732
+"NRT detections within about 1 km of a static source, removed",13544
+"low-confidence detections among the remaining SP type-0 and NRT rows, removed",123293
+vegetation-fire detections kept,2850232
+  of which inside the 413 study cells,1651490
+days with no detection of any kind (satellite outage),57

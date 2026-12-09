@@ -1,0 +1,7 @@
+rule_set,period,rules,rules_with_30_rows,lift_at_least_1.5_all,lift_at_least_1.5_among_seen,stable_lower_ci_above_1_among_seen,median_lift_among_seen
+fire,2026 final (Jan-Jul),340,155,255,127,57,2.1520763187429854
+fire,2026 NRT (Aug-Oct),340,290,142,127,127,1.473450661349997
+fire,2026 all,340,309,314,288,288,2.5883229353393506
+quiet,2026 final (Jan-Jul),35,27,29,25,10,2.0312981806968855
+quiet,2026 NRT (Aug-Oct),35,26,13,5,5,1.081267217630854
+quiet,2026 all,35,27,27,19,18,1.720249681186657
